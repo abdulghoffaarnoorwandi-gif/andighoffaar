@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff">
+<meta name="description" content="Undangan lamaran Siska dan Andi, 24 Januari 2027 di Bandung.">
+<title>Siska & Andi — Lamaran</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav"><a class="wordmark" href="#home">siska <span>♡</span> andi</a><nav><a href="#event">Acara</a><a class="nav-rsvp" href="#rsvp">RSVP</a></nav></header>
+<main>
+<section class="hero" id="home" aria-labelledby="hero-title">
+ <p class="eyebrow">THE ENGAGEMENT OF</p>
+ <h1 class="sr-only" id="hero-title">Ready to say yes! Siska & Andi</h1>
+ <div class="hero-art" role="img" aria-label="Ilustrasi doodle Siska dan Andi di Eiger, Grindelwald, Swiss, dengan tulisan Ready to say YES!"><div class="cover-icon left"></div><div class="cover-icon right"></div></div>
+ <p class="hand intro">With happy hearts,</p>
+ <div class="hero-names hand">Siska <span>&</span> Andi</div>
+ <p class="hero-date">MINGGU, 24 JANUARI 2027 <span>·</span> BANDUNG</p>
+ <a class="scroll-link hand" href="#families">Scroll for our next chapter <span aria-hidden="true">↓</span></a>
+</section>
+<section class="section families" id="families">
+ <div class="art faces" role="img" aria-label="Doodle wajah Siska dan Andi"></div>
+ <p class="sub">Dengan penuh kebahagiaan, kami mengundang Anda untuk hadir dalam acara lamaran kami.</p>
+ <div class="families-grid">
+  <article><h3 class="ribbon pink">Siska</h3><p class="relation">Daughter of</p><p class="parent">Denny Septiara Wahab<br>&amp; Eem Suratmi</p><div class="art flower" aria-hidden="true"></div></article>
+  <div class="between hand" aria-hidden="true">♡</div>
+  <article><h3 class="ribbon blue">Andi</h3><p class="relation">Son of</p><p class="parent">Hariawan Sukmadewanto<br>&amp; Nuri Nurhayati</p><div class="art flower" aria-hidden="true"></div></article>
+ </div>
+</section>
+<section class="section countdown-section" id="countdown">
+ <div class="countdown" role="timer" aria-label="Hitung mundur menuju acara lamaran">
+  <div><strong id="days">--</strong><span>Hari</span></div><div><strong id="hours">--</strong><span>Jam</span></div><div><strong id="minutes">--</strong><span>Menit</span></div><div><strong id="seconds">--</strong><span>Detik</span></div>
+ </div>
+ <p id="countdown-note" class="hand countdown-note">24 Januari 2027 · 10.00 WIB</p>
+</section>
+<section class="section event" id="event">
+ <h2 class="hand underlined">Save the Date!</h2>
+ <div class="event-details">
+  <article><div class="art calendar" aria-hidden="true"></div><h3>Tanggal</h3><p>Minggu, 24 Januari 2027</p></article>
+  <article><div class="art clock" aria-hidden="true"></div><h3>Waktu</h3><p>10.00 – 12.00 WIB</p></article>
+  <article><div class="art location" aria-hidden="true"></div><h3>Venue</h3><p class="venue-name">Kamojang Mini Ballroom<br>éL Hotel Bandung</p><p class="address">Jl. Merdeka No. 2, Braga, Kec. Sumur Bandung,<br>Kota Bandung, Jawa Barat 40111</p><a class="button map" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=eL+Hotel+Bandung+Jl+Merdeka+No+2+Braga+Bandung">Buka Google Maps ↗</a></article>
+ </div>
+</section>
+<section class="section rsvp" id="rsvp">
+ <div class="art flower" aria-hidden="true"></div>
+ <h2 class="hand">Reservasi Kehadiran</h2>
+ <p class="sub">Mohon konfirmasi kehadiranmu, ya!</p>
+ <form id="rsvpForm">
+  <label for="guestName">Nama lengkap</label><input id="guestName" name="guestName" required maxlength="100" autocomplete="name" placeholder="Nama kamu">
+  <label for="phone">Nomor WhatsApp</label><input id="phone" name="phone" required maxlength="25" autocomplete="tel" inputmode="tel" type="tel" placeholder="08xxxxxxxxxx">
+  <fieldset><legend>Konfirmasi kehadiran</legend><div class="choices"><label><input type="radio" name="attendance" value="Hadir" required><span>Saya akan hadir</span></label><label><input type="radio" name="attendance" value="Tidak hadir" required><span>Maaf, berhalangan</span></label></div></fieldset>
+  <div id="guestRow" class="guest-row"><label for="guestCount">Jumlah tamu <small>(termasuk kamu)</small></label><div class="stepper"><button type="button" id="minus" aria-label="Kurangi jumlah tamu">−</button><input type="number" id="guestCount" name="guestCount" min="1" max="5" value="1" readonly><button type="button" id="plus" aria-label="Tambah jumlah tamu">+</button></div></div>
+  <label for="message">Ucapan untuk Andi &amp; Siska <small>(opsional)</small></label><textarea id="message" name="message" rows="4" maxlength="500" placeholder="Tulis doa dan ucapan untuk kami…"></textarea>
+  <p class="privacy">Nama dan nomor WhatsApp hanya untuk keperluan konfirmasi acara.</p>
+  <button type="submit" id="submit" class="button submit">Kirim Konfirmasi <span aria-hidden="true">♡</span></button>
+  <p id="formStatus" class="status" role="status" aria-live="polite"></p>
+ </form>
+ <div class="closing hand">See you at our engagement!<br><span>♡ Siska &amp; Andi ♡</span></div>
+</section>
+</main>
+<footer>24.01.2027 · Siska &amp; Andi</footer>
+<script src="config.js"></script><script src="api.js"></script><script src="app.js"></script>
+</body>
+</html>
