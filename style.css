@@ -44,3 +44,7 @@ html.invitation-locked,html.invitation-locked body{overflow:hidden;overscroll-be
 
 .opening-dialog::backdrop{transition:opacity .42s ease}.opening-dialog.leaving::backdrop{opacity:0}
 @media(prefers-reduced-motion:reduce){.opening-dialog::backdrop{transition:none}}
+
+/* Remove the large default blue focus frame around the envelope. Keep a small, themed keyboard focus cue. */
+.opening-button:focus,.opening-button:focus-visible{outline:none;box-shadow:none;-webkit-tap-highlight-color:transparent}
+.opening-button:focus-visible .opening-label{border-color:#aa5364;box-shadow:0 0 0 2px #fbe3e6}
