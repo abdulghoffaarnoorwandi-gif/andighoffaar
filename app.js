@@ -11,12 +11,12 @@ const form=document.getElementById("rsvpForm"), count=document.getElementById("g
 const attendance=()=>form.querySelector('input[name="attendance"]:checked')?.value;
 function updateCount(){
   const absent=attendance()==="Tidak hadir";
-  row.hidden=absent;count.disabled=absent;count.value=absent?0:Math.max(1,Number(count.value)||1);
+  row.hidden=absent;count.disabled=absent;count.value=absent?0:Math.max(1,Math.min(20,Number(count.value)||1));
   document.getElementById("minus").disabled=Number(count.value)<=1;
-  document.getElementById("plus").disabled=Number(count.value)>=5;
+  document.getElementById("plus").disabled=Number(count.value)>=20;
 }
 document.getElementById("minus").onclick=()=>{count.value=Math.max(1,Number(count.value)-1);updateCount()};
-document.getElementById("plus").onclick=()=>{count.value=Math.min(5,Number(count.value)+1);updateCount()};
+document.getElementById("plus").onclick=()=>{count.value=Math.min(20,Number(count.value)+1);updateCount()};
 form.querySelectorAll('input[name="attendance"]').forEach(el=>el.addEventListener("change",updateCount));updateCount();
 function say(text,kind=""){statusEl.textContent=text;statusEl.className="status "+kind}
 form.addEventListener("submit",async event=>{
