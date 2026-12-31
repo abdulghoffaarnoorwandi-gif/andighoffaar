@@ -7,3 +7,40 @@
 
 /* Preserve the original Swiss illustration; mask only the cover lettering. */
 .hero-art::after{content:"";position:absolute;inset:0;background:#fdfdfb;clip-path:polygon(33.6460% 3.6190%, 61.5475% 3.6190%, 61.5475% 13.3333%, 57.6788% 14.8571%, 57.6788% 27.4286%, 53.8101% 27.6190%, 51.4654% 29.9048%, 44.1970% 29.9048%, 41.0317% 29.7143%, 39.0387% 29.3333%, 37.9836% 27.4286%, 37.9836% 15.6190%, 33.6460% 15.6190%);pointer-events:none}
+
+/* Opening envelope — CSS-only illustration and animation */
+html.invitation-locked,html.invitation-locked body{overflow:hidden;overscroll-behavior:none}
+.opening-dialog{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:20px 20px max(20px,env(safe-area-inset-bottom));border:0;background:#fff;color:var(--ink);overflow:auto;z-index:100;opacity:1;transition:opacity .42s ease}
+.opening-dialog[open]{display:flex;align-items:safe center;justify-content:center}
+.opening-dialog::backdrop{background:#fff}
+.opening-dialog.leaving{opacity:0}
+.opening-content{width:min(100%,450px);margin:auto;text-align:center;padding:24px 0}
+.opening-content .eyebrow{margin:0 0 6px}
+.opening-names{font-size:clamp(53px,13vw,82px);line-height:1.05;margin:0;color:var(--ink)}
+.opening-names span{color:var(--rose);font-weight:400}
+.opening-date{font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:700;margin:13px 0 0}
+.opening-button{display:flex;flex-direction:column;align-items:center;gap:14px;background:none;border:0;margin:0 auto;padding:0;color:inherit;width:min(100%,350px)}
+.envelope-scene{display:block;position:relative;width:100%;height:auto;aspect-ratio:1.12}
+.opening-envelope{position:absolute;left:8%;right:8%;bottom:9%;aspect-ratio:1.45;perspective:750px;filter:drop-shadow(2px 5px 0 #f3e5e5)}
+.envelope-back{position:absolute;inset:0;border-radius:8px;background:#f5d8df;border:1.5px solid #ba8994;z-index:0}
+.envelope-letter{position:absolute;left:8%;right:8%;top:8%;height:84%;border:1px solid #d5c7c7;border-radius:8px;background:#fffdfb;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;z-index:1;transform:translateY(0);transition:transform .6s cubic-bezier(.2,.7,.3,1);overflow:hidden}
+.envelope-letter .opening-faces{width:78px;flex:none}
+.envelope-letter .hand{font-size:25px;line-height:1}
+.envelope-front{position:absolute;inset:0;z-index:2;background:#f9e4e8;border:1.5px solid #ba8994;border-radius:8px;clip-path:polygon(0 0,50% 61%,100% 0,100% 100%,0 100%)}
+.envelope-front::after{content:"";position:absolute;inset:0;background:#f5d8df;clip-path:polygon(0 100%,50% 34%,100% 100%);border-bottom:1.5px solid #ba8994}
+.envelope-flap{position:absolute;inset:0;z-index:3;background:#d2a1ad;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:center top;transition:transform .36s ease;backface-visibility:visible}
+.envelope-flap::before{content:"";position:absolute;inset:1.5px;background:#f8e1e6;clip-path:polygon(0 0,100% 0,50% 61%)}
+.envelope-seal{position:absolute;z-index:4;top:48%;left:50%;transform:translateX(-50%) rotate(-7deg);display:grid;place-items:center;width:clamp(35px,11%,44px);aspect-ratio:1;border-radius:50%;background:#edb1c0;border:1px solid #be8391;font:700 26px Caveat,cursive;color:#884655;box-shadow:1px 2px 0 #d7a1ac;transition:opacity .18s}
+.opening-spark{position:absolute;z-index:0;color:#b46d7c;font:700 34px Caveat,cursive}
+.spark-left{left:2%;top:25%;transform:rotate(-18deg)}.spark-right{right:1%;top:17%;transform:rotate(12deg);font-size:40px}
+.opening-label{display:block;font-size:15px;min-width:168px;background:#f7c2c9}
+.opening-hint{color:var(--muted);font-size:12px;margin:16px 0 0}
+.opening-dialog.is-opening .envelope-seal{opacity:0}
+.opening-dialog.is-opening .envelope-flap{transform:rotateX(180deg);z-index:0}
+.opening-dialog.is-opening .envelope-letter{transform:translateY(-55%);transition-delay:.18s}
+.opening-dialog.is-opening .opening-label{opacity:.65;transform:none}
+@media(max-height:560px){.opening-content{padding:10px 0}.envelope-scene{max-width:225px}.opening-names{font-size:50px}.opening-hint{margin-top:9px}}
+@media(prefers-reduced-motion:reduce){.opening-dialog,.envelope-flap,.envelope-letter,.envelope-seal{transition:none!important}}
+
+.opening-dialog::backdrop{transition:opacity .42s ease}.opening-dialog.leaving::backdrop{opacity:0}
+@media(prefers-reduced-motion:reduce){.opening-dialog::backdrop{transition:none}}
